@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASR字符错误率(CER)评估工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ASR字符错误率(CER)评估工具</h1>
+            <p>精确计算两段文本之间的字符错误率，适用于语音识别结果评估</p>
+        </header>
+
+        <div class="input-section">
+            <div class="text-input">
+                <h2>标准文本（参考文本）</h2>
+                <textarea id="reference-text" placeholder="请输入标准文本..."></textarea>
+            </div>
+            <div class="text-input">
+                <h2>识别文本（待评估文本）</h2>
+                <textarea id="hypothesis-text" placeholder="请输入识别文本..."></textarea>
+            </div>
+        </div>
+
+        <div class="control-section">
+            <label>
+                <input type="checkbox" id="clean-punctuation" checked>
+                去除标点符号和空格
+            </label>
+            <label>
+                <input type="checkbox" id="convert-numbers" checked>
+                统一数字格式（阿拉伯数字转中文数字）
+            </label>
+            <button id="calculate-btn">计算CER</button>
+            <button id="clear-btn">清空输入</button>
+        </div>
+
+        <div class="result-section">
+            <h2>评估结果</h2>
+            <div id="result-details" class="hidden">
+                <div class="result-card">
+                    <h3>字符错误率(CER)</h3>
+                    <div class="result-value" id="cer-value">-</div>
+                </div>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">替换错误(S):</span>
+                        <span class="stat-value" id="substitutions">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">删除错误(D):</span>
+                        <span class="stat-value" id="deletions">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">插入错误(I):</span>
+                        <span class="stat-value" id="insertions">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">字符总数(N):</span>
+                        <span class="stat-value" id="total-chars">-</span>
+                    </div>
+                </div>
+            </div>
+            <div id="comparison-view" class="hidden">
+                <h3>文本对比</h3>
+                <div id="text-comparison"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>基于<a href="https://blog.csdn.net/qq_55666050/article/details/148759896" target="_blank">ASR字符错误率评估</a>实现</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
